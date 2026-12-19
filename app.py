@@ -20,7 +20,7 @@ nq= st.slider("Select value", 1, 10,1)
 
 key = st.secrets['GROQ_API_KEY']
 
-prompt = "give nq frequently asked interview questions with answers for the job role"  + role + " with " + difficulty + "difficulty level"
+prompt = "give + nq + "Frequently asked interview questions with answers for the job role"  + role + " with " + difficulty + "difficulty level"
 
 client = Groq(api_key = key)
 if st.button("Generate"):
