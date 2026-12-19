@@ -13,7 +13,12 @@ name = st.sidebar.text_input("Enter Name")
 usn = st.sidebar.text_input("Enter USN")
 semester = st.sidebar.selectbox("Semester", [1, 2, 3, 4, 5, 6, 7, 8])
 year = st.sidebar.selectbox("Year", [1, 2, 3, 4])
-
+cgpa = st.sidebar.number_input("Enter CGPA", min_value=0.0, max_value=10.0, step=0.1)
+internship = st.sidebar.number_input("Internship Duration (Months)", min_value=0, max_value=24, step=1)
+hobbies = st.sidebar.text_input("Your Hobbies")
+interests = st.sidebar.text_input("Your Interests")
+achievements = st.sidebar.text_area("Your Achievements")
+work_mode = st.sidebar.selectbox("Preferred Work Mode", ["Work from Home", "Hybrid", "Office"])
 st.sidebar.info("Generating interview questions! Get to know your ability where you are in the current possition Where you should be in CURRENT time")
 
 st.caption("Launched by Kantesh")
