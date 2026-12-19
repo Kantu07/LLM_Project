@@ -4,14 +4,13 @@ from groq import Groq
 
 st.set_page_config(page_title = "myapp_llm" , layout = "centered")
 
+st.sidebar.info("Generating interview questions!/n Get to know your ability where you are in the current possition /n Where you should be in CURRENT time")
+
 st.title("AI Interview Assistant")
 
 st.sidebar.title("AI Interview Assistant")
 
 st.caption("Launched by Kantesh")
-
-name = st.text_input("Enter your name")
-qualification = st.text_input("Enter your qualification")
 
 st.caption("This application generates Questions and answers for interviews")
 
