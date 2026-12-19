@@ -4,7 +4,7 @@ from groq import Groq
 
 st.set_page_config(page_title = "myapp_llm" , layout = "centered")
 
-st.sidebar.info("Generating interview questions!/n Get to know your ability where you are in the current possition /n Where you should be in CURRENT time")
+st.sidebar.info("Generating interview questions! Get to know your ability where you are in the current possition Where you should be in CURRENT time")
 
 st.title("AI Interview Assistant")
 
