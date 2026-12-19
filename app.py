@@ -16,6 +16,8 @@ difficulty = st.selectbox("difficulty",["begineer","intermediate","advanced"])
 
 mymodel = st.selectbox("Model", ["openai/gpt-oss-20b","openai/gpt-oss-120b","qwen/qwen3.8-27b"])
 
+st.slider("Select value", min_value=1, max_value=10, value=10, step=1)
+
 key = st.secrets['GROQ_API_KEY']
 
 prompt = "give 5 frequently asked interview questions with answers for the job role"  + role + " with " + difficulty + "difficulty level"
