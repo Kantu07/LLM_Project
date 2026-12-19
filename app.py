@@ -13,7 +13,22 @@ role = st.selectbox("Job role" , ["Python Developer","ML Developer","Data Analys
 
 role = st.selectbox("Difficulty" , ["Trainee","Biggenner","Intermediate","Advanced"])
 
-model = st.selectbox("Model",["qwen/qwen3.8-27b","openai/gpt-oss-120b","openai/gpt-oss-safeguard-20b"])
+mymodel = st.selectbox("Model",["qwen/qwen3.8-27b","openai/gpt-oss-120b","openai/gpt-oss-safeguard-20b","whisper-large-v3"])
 
 key = st.secrets['GROQ_API_KEY']
 
+prompt = "Give 5 Frquently asked Interview Questions with Answers for the jobrole" + role + " with " + difficulty + "difficulty level"
+
+client = Groq(api_key = key)
+
+if st.button("Generate"):
+  response = client.chat.completion.create(
+    model = mymodel,
+    messages = [
+      {
+        "role" : "user",
+        "content" : prompt
+      }],
+    temprature = 0.3
+  )
+  st.write(response.choice[0].message.content)
