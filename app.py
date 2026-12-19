@@ -10,6 +10,9 @@ st.sidebar.title("AI Interview Assistant")
 
 st.caption("Launched by Kantesh")
 
+name = st.text_input("Enter your name")
+qualification = st.text_input("Enter your qualification")
+
 st.caption("This application generates Questions and answers for interviews")
 
 role = st.selectbox("Job role",["Python Developer","ML Developer","Data Analyst","software engineer","DevOps Engineer","Network Engineer"])
