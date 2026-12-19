@@ -29,6 +29,7 @@ if st.button("Generate"):
         "role" : "user",
         "content" : prompt
       }],
-    temprature = 0.3
-    st.write(response.choice[0].message.content)
+    temprature = 0.3,
   )
+    st.write(response.choice[0].message.content)
+  
