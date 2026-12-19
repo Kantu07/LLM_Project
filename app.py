@@ -32,4 +32,3 @@ if st.button("Generate"):
     temprature = 0.3
   )
   st.write(response.choice[0].message.content)
-
