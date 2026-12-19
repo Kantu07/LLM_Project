@@ -6,6 +6,8 @@ st.set_page_config(page_title = "myapp_llm" , layout = "centered")
 
 st.title("AI Interview Assistant")
 
+st.sidebar.title("AI Interview Assistant")
+
 st.sidebar.header("Student Profile")
 name = st.sidebar.text_input("Enter Name")
 usn = st.sidebar.text_input("Enter USN")
@@ -13,8 +15,6 @@ semester = st.sidebar.selectbox("Semester", [1, 2, 3, 4, 5, 6, 7, 8])
 year = st.sidebar.selectbox("Year", [1, 2, 3, 4])
 
 st.sidebar.info("Generating interview questions! Get to know your ability where you are in the current possition Where you should be in CURRENT time")
-
-st.sidebar.title("AI Interview Assistant")
 
 st.caption("Launched by Kantesh")
 
