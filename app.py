@@ -11,7 +11,7 @@ st.caption("This application generates Questions & Answes foe interviews")
 
 role = st.selectbox("Job role" , ["Python Developer","ML Developer","Data Analyst","Software Engineer","DevOps Engeneering","Network Engeneering"])
 
-role = st.selectbox("Difficulty" , ["Trainee","Biggenner","Intermediate","Advanced"])
+difficulty = st.selectbox("Difficulty" , ["Trainee","Biggenner","Intermediate","Advanced"])
 
 mymodel = st.selectbox("Model",["qwen/qwen3.8-27b","openai/gpt-oss-120b","openai/gpt-oss-safeguard-20b","whisper-large-v3"])
 
@@ -32,3 +32,4 @@ if st.button("Generate"):
     temprature = 0.3
   )
   st.write(response.choice[0].message.content)
+
