@@ -30,5 +30,5 @@ if st.button("Generate"):
         "content" : prompt
       }],
     temprature = 0.3
+    st.write(response.choice[0].message.content)
   )
-  st.write(response.choice[0].message.content)
