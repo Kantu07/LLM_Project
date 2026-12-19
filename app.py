@@ -1,35 +1,41 @@
 import streamlit as st
+
 from groq import Groq
 
-st.set_page_config(page_title = "kant's_llm" , layout = "centered")
+st.set_page_config(page_title = "myapp_llm" , layout = "centered")
 
 st.title("AI Interview Assistant")
 
-st.caption("Launched by Kantu")
+st.caption("Launched by Rahul G")
 
-st.caption("This application generates Questions & Answes foe interviews")
+st.caption("This application generates Questions and answers for interviews")
 
-role = st.selectbox("Job role" , ["Python Developer","ML Developer","Data Analyst","Software Engineer","DevOps Engeneering","Network Engeneering"])
 
-difficulty = st.selectbox("Difficulty" , ["Trainee","Biggenner","Intermediate","Advanced"])
+role = st.selectbox("Job role",["Python Developer","ML Developer","Data Analyst","software engineer","DevOps Engineer","Network Engineer"])
 
-mymodel = st.selectbox("Model",["qwen/qwen3.8-27b","openai/gpt-oss-120b","openai/gpt-oss-safeguard-20b","whisper-large-v3"])
+difficulty = st.selectbox("difficulty",["begineer","intermediate","advanced"])
+
+mymodel = st.selectbox("Model", ["openai/gpt-oss-20b","openai/gpt-oss-120b","qwen/qwen3.8-27b"])
 
 key = st.secrets['GROQ_API_KEY']
 
-prompt = "Give 5 Frquently asked Interview Questions with Answers for the jobrole" + role + " with " + difficulty + "difficulty level"
+prompt = "give 5 frequently asked interview questions with answers for the job role"  + role + " with " + difficulty + "difficulty level"
 
 client = Groq(api_key = key)
 
 if st.button("Generate"):
-  response = client.chat.completion.create(
+  response = client.chat.completions.create(
     model = mymodel,
     messages = [
       {
+        "role" : "system",
+        "content" : "you are an expert and experienced technical interviewer"
+      },
+      {
         "role" : "user",
         "content" : prompt
-      }],
-    temprature = 0.3,
+      } ],
+    temperature = 0.3
   )
-    st.write(response.choice[0].message.content)
-  
+  st.write(response.choices[0].message.content)
+  st.caption("powered by github and streamlit")
