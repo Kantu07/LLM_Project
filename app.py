@@ -7,4 +7,4 @@ st.title("AI Interview Assistant")
 
 st.caption("Launched by Kantu")
 
-st.caption("This appliction can give u the Q&A")
+st.caption("This application generates Questions & Answes foe interviews")
